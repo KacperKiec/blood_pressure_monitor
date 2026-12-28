@@ -68,8 +68,8 @@ export function StatisticsPage({
                 <BloodPressureChart measurements={filtered} />
 
                 <div className="mt-4 flex justify-center gap-6 text-sm">
-                    <span className="text-blue-600">● SYS</span>
-                    <span className="text-rose-500">● DIA</span>
+                    <span className="text-[#8B5CF6] font-medium">● SYS</span>
+                    <span className="text-[#0F766E] font-medium">■ DIA</span>
                 </div>
             </Card>
 

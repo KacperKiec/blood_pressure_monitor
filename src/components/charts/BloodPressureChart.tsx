@@ -1,6 +1,7 @@
 import {
     ResponsiveContainer,
-    LineChart,
+    ComposedChart,
+    Area,
     Line,
     XAxis,
     YAxis,
@@ -59,7 +60,19 @@ export function BloodPressureChart({
     return (
         <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
-                <LineChart data={data}>
+                <ComposedChart data={data}>
+                    <defs>
+                        <linearGradient id="sysGradient" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor="#8B5CF6" stopOpacity={0.25} />
+                            <stop offset="100%" stopColor="#8B5CF6" stopOpacity={0.01} />
+                        </linearGradient>
+
+                        <linearGradient id="diaGradient" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor="#0F766E" stopOpacity={0.20} />
+                            <stop offset="100%" stopColor="#0F766E" stopOpacity={0.01} />
+                        </linearGradient>
+                    </defs>
+
                     <CartesianGrid
                         stroke="#EDF0F2"
                         vertical={false}
@@ -75,14 +88,42 @@ export function BloodPressureChart({
                         tick={{ fontSize: 11 }}
                     />
 
-                    <Tooltip />
+                    <Tooltip
+                        itemSorter={(item) =>
+                            item.dataKey === "SYS" ? -1 : 1
+                        }
+                    />
+
+                    {/* Gradient under SYS */}
+                    <Area
+                        type="monotone"
+                        dataKey="SYS"
+                        stroke="none"
+                        fill="url(#sysGradient)"
+                        baseValue="dataMin"
+                        tooltipType="none"
+                        activeDot={false}
+                        isAnimationActive={false}
+                    />
+
+                    {/* Gradient under DIA */}
+                    <Area
+                        type="monotone"
+                        dataKey="DIA"
+                        stroke="none"
+                        fill="url(#diaGradient)"
+                        baseValue="dataMin"
+                        tooltipType="none"
+                        activeDot={false}
+                        isAnimationActive={false}
+                    />
 
                     {/* SYS */}
                     <Line
                         type="monotone"
                         dataKey="SYS"
                         name="Skurczowe"
-                        stroke="#94A3B8"
+                        stroke="#8B5CF6"
                         strokeWidth={2}
                         dot={(props) => {
                             const { cx, cy, payload } = props;
@@ -98,7 +139,7 @@ export function BloodPressureChart({
                                     cy={cy}
                                     r={5}
                                     fill={getLevelColor(payload.SYS, "sys")}
-                                    stroke="#FFFFFF"
+                                    stroke="#8B5CF6"
                                     strokeWidth={2}
                                 />
                             );
@@ -116,7 +157,7 @@ export function BloodPressureChart({
                                     cy={cy}
                                     r={7}
                                     fill={getLevelColor(payload.SYS, "sys")}
-                                    stroke="#FFFFFF"
+                                    stroke="#8B5CF6"
                                     strokeWidth={2}
                                 />
                             );
@@ -128,7 +169,7 @@ export function BloodPressureChart({
                         type="monotone"
                         dataKey="DIA"
                         name="Rozkurczowe"
-                        stroke="#94A3B8"
+                        stroke="#0F766E"
                         strokeWidth={2}
                         dot={(props) => {
                             const { cx, cy, payload } = props;
@@ -146,7 +187,7 @@ export function BloodPressureChart({
                                     height={8}
                                     rx={1}
                                     fill={getLevelColor(payload.DIA, "dia")}
-                                    stroke="#FFFFFF"
+                                    stroke="#0F766E"
                                     strokeWidth={2}
                                 />
                             );
@@ -166,13 +207,13 @@ export function BloodPressureChart({
                                     height={12}
                                     rx={2}
                                     fill={getLevelColor(payload.DIA, "dia")}
-                                    stroke="#FFFFFF"
+                                    stroke="#0F766E"
                                     strokeWidth={2}
                                 />
                             );
                         }}
                     />
-                </LineChart>
+                </ComposedChart>
             </ResponsiveContainer>
         </div>
     );

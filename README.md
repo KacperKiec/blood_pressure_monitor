@@ -1,32 +1,71 @@
-# React + TypeScript + Vite
+# Blood Pressure Monitor
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A modern, offline-first blood pressure tracking application designed to help users record measurements, monitor trends, and keep their health data accessible across devices.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Measurement Tracking** — record systolic pressure, diastolic pressure, pulse, and measurement date.
+- **Dashboard** — get an overview of your latest measurements.
+- **Measurement History** — browse, sort, edit, and delete recorded measurements.
+- **Statistics & Trends** — visualize blood pressure history and review average values over 7, 14, and 30-day periods.
+- **Offline Support** — access existing measurements and record new ones without an internet connection.
+- **Cloud Synchronization** — automatically synchronize measurements when an internet connection becomes available.
+- **Account Management** — use the application anonymously or link an email address to preserve access to your data.
+- **Progressive Web App** — install the application on supported mobile and desktop devices.
 
-## React Compiler
+## Technology Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Category | Technology |
+|---|---|
+| Frontend | React 19, TypeScript 7 |
+| Build Tool | Vite 8 |
+| Styling | Tailwind CSS 4 |
+| Charts | Recharts |
+| Icons | Lucide React |
+| Local Database | IndexedDB, Dexie.js |
+| Backend & Authentication | Supabase |
+| Hosting | Vercel |
+| PWA | vite-plugin-pwa |
+| Testing | Vitest, Testing Library |
+| Code Quality | Oxlint |
+| Continuous Integration | GitHub Actions |
 
-## Expanding the Oxlint configuration
+## Architecture Highlights
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+### Offline-first
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
+The application uses IndexedDB as its primary local data store. Measurements remain available even without an internet connection.
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+### Cloud Synchronization
+
+Supabase provides cloud storage and authentication. Local changes are queued and synchronized when connectivity is restored.
+
+### Data Privacy
+
+Each user's cloud measurements are protected using Supabase Row Level Security (RLS). Local measurement data is stored in the browser.
+
+### Progressive Web App
+
+The application can be installed on supported devices and provides offline access to its core functionality through local storage and service worker caching.
+
+## Development & Quality
+
+The project uses automated testing and continuous integration to maintain code quality and reliability.
+
+GitHub Actions runs the following checks on pull requests targeting the production branch:
+
+- Oxlint
+- Vitest
+- TypeScript checks
+- Production build
+
+## Disclaimer
+
+Blood Pressure Monitor is intended for personal health tracking and informational purposes only.
+
+It is not a medical device and does not provide medical diagnoses or treatment recommendations.
+
+---
+
+**Built with React, TypeScript, and Supabase.**
+

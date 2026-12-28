@@ -60,8 +60,8 @@ jobs:
           scan-ref: .
           trivy-config: trivy.yml
           format: table
-          severity: UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL
-          exit-code: "0"
+          severity: HIGH,CRITICAL
+          exit-code: "1"
           ignore-unfixed: false
 
       - name: Generate Trivy security report

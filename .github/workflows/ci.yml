@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   checks:
-    name: CI
+    name: Quality Checks
     runs-on: ubuntu-latest
 
     steps:
@@ -38,3 +38,34 @@ jobs:
 
       - name: Build application
         run: npm run build
+
+  security:
+    name: Security Audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check vulnerabilities
+        run: |
+          npm audit --json --audit-level=high > audit.json || AUDIT_EXIT=$?
+          node scripts/format-audit.mjs
+          exit ${AUDIT_EXIT:-0}
+
+      - name: Upload audit report
+        if: always() && hashFiles('audit.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-audit-report
+          path: audit.json
+          retention-days: 7

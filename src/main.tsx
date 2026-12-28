@@ -11,11 +11,11 @@ registerSW({
 });
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-      <ErrorProvider>
-          <ErrorBoundary>
-            <App />
-          </ErrorBoundary>
-      </ErrorProvider>
-  </StrictMode>,
+    <StrictMode>
+        <ErrorProvider>
+            <ErrorBoundary>
+                <App />
+            </ErrorBoundary>
+        </ErrorProvider>
+    </StrictMode>,
 )

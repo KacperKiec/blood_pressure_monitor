@@ -251,6 +251,25 @@ export function SettingsPage({
                     </div>
                 )}
             </div>
+
+            <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-4">
+                <h3 className="font-semibold">Informacje o aplikacji</h3>
+
+                <div className="mt-3 space-y-2 text-sm">
+                    <div className="flex justify-between">
+                        <span className="text-gray-500">Wersja</span>
+                        <span className="font-medium">{__APP_VERSION__}</span>
+                    </div>
+
+                    <div className="flex justify-between">
+                        <span className="text-gray-500">Data wydania</span>
+                        <span className="font-medium">
+                            {new Date(__BUILD_DATE__).toLocaleDateString("pl-PL")}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
         </section>
     );
 }

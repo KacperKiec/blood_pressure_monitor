@@ -17,7 +17,7 @@ export function AppLayout({
     return (
         <div className="min-h-screen bg-[#F7F9FA] pb-28">
             <div className="mx-auto max-w-2xl">
-                <Header onSettingsClick={() => onTabChange("settings")} />
+                <Header />
 
                 <main className="space-y-6 px-5">
                     {children}

@@ -1,66 +1,71 @@
 # Blood Pressure Monitor
 
-A Progressive Web App (PWA) for tracking blood pressure and pulse measurements. It allows users to record measurements, review their history, and monitor trends through statistics and charts.
+A modern, offline-first blood pressure tracking application designed to help users record measurements, monitor trends, and keep their health data accessible across devices.
 
 ## Features
 
-- Record systolic and diastolic blood pressure and pulse.
-- Edit and delete existing measurements.
-- Browse and sort measurement history.
-- View charts and average readings over the last 7, 14, or 30 days.
-- Store data locally and use the app offline.
-- Synchronize measurements across devices using Supabase.
-- Support anonymous accounts and email-based authentication.
-- Install the application as a PWA.
+- **Measurement Tracking** — record systolic pressure, diastolic pressure, pulse, and measurement date.
+- **Dashboard** — get an overview of your latest measurements.
+- **Measurement History** — browse, sort, edit, and delete recorded measurements.
+- **Statistics & Trends** — visualize blood pressure history and review average values over 7, 14, and 30-day periods.
+- **Offline Support** — access existing measurements and record new ones without an internet connection.
+- **Cloud Synchronization** — automatically synchronize measurements when an internet connection becomes available.
+- **Account Management** — use the application anonymously or link an email address to preserve access to your data.
+- **Progressive Web App** — install the application on supported mobile and desktop devices.
 
-## Tech Stack
+## Technology Stack
 
-- React 19
-- TypeScript
-- Vite
-- Tailwind CSS
-- Supabase
-- Dexie.js (IndexedDB)
-- Recharts
-- Vitest
-
-## Getting Started
-
-Clone the repository and install dependencies:
-
-```bash
-git clone https://github.com/KacperKiec/blood_preasure_monitor.git
-cd blood_preasure_monitor
-npm install
-```
-
-Create a `.env.local` file in the project root:
-
-```env
-VITE_SUPABASE_URL=your_supabase_url
-VITE_SUPABASE_PUBLISHABLE_KEY=your_supabase_publishable_key
-```
-
-Start the development server:
-
-```bash
-npm run dev
-```
-
-## Available Scripts
-
-| Command | Description |
+| Category | Technology |
 |---|---|
-| `npm run dev` | Start development server |
-| `npm run build` | Build for production |
-| `npm run preview` | Preview production build |
-| `npm run lint` | Run Oxlint |
-| `npm test` | Run tests |
+| Frontend | React 19, TypeScript 7 |
+| Build Tool | Vite 8 |
+| Styling | Tailwind CSS 4 |
+| Charts | Recharts |
+| Icons | Lucide React |
+| Local Database | IndexedDB, Dexie.js |
+| Backend & Authentication | Supabase |
+| Hosting | Vercel |
+| PWA | vite-plugin-pwa |
+| Testing | Vitest, Testing Library |
+| Code Quality | Oxlint |
+| Continuous Integration | GitHub Actions |
 
-## Data Synchronization
+## Architecture Highlights
 
-Measurements are stored locally using IndexedDB and synchronized with Supabase when an internet connection is available. The application uses Supabase Authentication to manage user sessions and access to cloud data.
+### Offline-first
+
+The application uses IndexedDB as its primary local data store. Measurements remain available even without an internet connection.
+
+### Cloud Synchronization
+
+Supabase provides cloud storage and authentication. Local changes are queued and synchronized when connectivity is restored.
+
+### Data Privacy
+
+Each user's cloud measurements are protected using Supabase Row Level Security (RLS). Local measurement data is stored in the browser.
+
+### Progressive Web App
+
+The application can be installed on supported devices and provides offline access to its core functionality through local storage and service worker caching.
+
+## Development & Quality
+
+The project uses automated testing and continuous integration to maintain code quality and reliability.
+
+GitHub Actions runs the following checks on pull requests targeting the production branch:
+
+- Oxlint
+- Vitest
+- TypeScript checks
+- Production build
 
 ## Disclaimer
 
-This application is intended for personal health tracking and informational purposes only. It is not a medical device and should not be used as a substitute for professional medical advice or diagnosis.
+Blood Pressure Monitor is intended for personal health tracking and informational purposes only.
+
+It is not a medical device and does not provide medical diagnoses or treatment recommendations.
+
+---
+
+**Built with React, TypeScript, and Supabase.**
+

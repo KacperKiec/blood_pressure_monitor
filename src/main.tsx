@@ -8,7 +8,6 @@ import { registerSW } from "virtual:pwa-register";
 
 registerSW({
     immediate: true,
-
     onRegisteredSW(_swUrl, registration) {
         if (!registration) return;
 

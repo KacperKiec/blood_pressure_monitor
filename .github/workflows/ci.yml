@@ -58,7 +58,7 @@ jobs:
         with:
           scan-type: fs
           scan-ref: .
-          trivy-config: trivy.yaml
+          trivy-config: trivy.yml
           format: table
           severity: UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL
           exit-code: "0"
@@ -70,7 +70,7 @@ jobs:
         with:
           scan-type: fs
           scan-ref: .
-          trivy-config: trivy.yaml
+          trivy-config: trivy.yml
           format: json
           output: trivy-report.json
           exit-code: "0"

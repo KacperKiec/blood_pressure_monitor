@@ -8,27 +8,14 @@ import { registerSW } from "virtual:pwa-register";
 
 registerSW({
     immediate: true,
-    onRegisteredSW(_swUrl, registration) {
-        if (!registration) return;
-
-        const checkForUpdates = () => {
-            if (document.visibilityState === "visible") {
-                void registration.update();
-            }
-        };
-
-        document.addEventListener("visibilitychange", checkForUpdates);
-        window.addEventListener("focus", checkForUpdates);
-        window.setInterval(checkForUpdates, 60 * 60 * 1000);
-    },
 });
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-      <ErrorProvider>
-          <ErrorBoundary>
-            <App />
-          </ErrorBoundary>
-      </ErrorProvider>
-  </StrictMode>,
+    <StrictMode>
+        <ErrorProvider>
+            <ErrorBoundary>
+                <App />
+            </ErrorBoundary>
+        </ErrorProvider>
+    </StrictMode>,
 )

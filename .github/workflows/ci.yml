@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   checks:
-    name: CI
+    name: Quality Checks
     runs-on: ubuntu-latest
 
     steps:
@@ -38,3 +38,48 @@ jobs:
 
       - name: Build application
         run: npm run build
+
+  security:
+    name: Security Audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          trivy-config: trivy.yml
+          format: table
+          severity: HIGH,CRITICAL
+          exit-code: "1"
+          ignore-unfixed: false
+
+      - name: Generate Trivy security report
+        if: always()
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          trivy-config: trivy.yml
+          format: json
+          output: trivy-report.json
+          exit-code: "0"
+          ignore-unfixed: false
+
+      - name: Upload Trivy report
+        if: always() && hashFiles('trivy-report.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-security-report
+          path: trivy-report.json
+          retention-days: 7

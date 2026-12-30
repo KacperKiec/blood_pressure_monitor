@@ -16,6 +16,7 @@ export function StatisticsPage({
                                    measurements,
                                }: StatisticsPageProps) {
     const [period, setPeriod] = useState<MeasurementPeriod>("14");
+    const [showSingleChart, setShowSingleChart] = useState(true);
 
     const { morningMeasurements, eveningMeasurements, allPeriodMeasurements } = useMemo(() => {
         const cutoff = Date.now() - Number(period) * 86400000;
@@ -58,9 +59,78 @@ export function StatisticsPage({
             </section>
 
             <Card>
-                <h2 className="font-bold">Ciśnienie krwi</h2>
+                <div className="flex items-center justify-between">
+                    <h2 className="font-bold self-start">Ciśnienie krwi</h2>
 
-                <div className="flex flex-row justify-between">
+                    <div className="flex rounded-xl bg-(--color-background) p-1">
+                        <button
+                            type="button"
+                            onClick={() => setShowSingleChart(true)}
+                            aria-label="Jeden wykres"
+                            aria-pressed={showSingleChart}
+                            className={`rounded-lg p-2 transition-colors ${
+                                showSingleChart
+                                    ? "bg-(--color-card) text-(--color-primary) shadow-sm"
+                                    : "text-(--color-text-secondary)"
+                            }`}
+                        >
+                            <svg viewBox="0 0 48 40" className="h-5 w-6" fill="none">
+                                <rect
+                                    x="3" y="3" width="42" height="34" rx="4"
+                                    stroke="currentColor"
+                                    strokeWidth="1.8"
+                                />
+                                <path
+                                    d="M8 27 L16 20 L23 24 L32 11 L40 15"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                />
+                            </svg>
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() => setShowSingleChart(false)}
+                            aria-label="Dwa wykresy"
+                            aria-pressed={showSingleChart}
+                            className={`rounded-lg p-2 transition-colors ${
+                                !showSingleChart
+                                    ? "bg-(--color-card) text-(--color-primary) shadow-sm"
+                                    : "text-(--color-text-secondary)"
+                            }`}
+                        >
+                            <svg viewBox="0 0 48 40" className="h-5 w-6" fill="none">
+                                <rect
+                                    x="3" y="3" width="42" height="15" rx="3"
+                                    stroke="currentColor"
+                                    strokeWidth="1.8"
+                                />
+                                <path
+                                    d="M8 13 L15 10 L22 13 L30 7 L40 9"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                />
+
+                                <rect
+                                    x="3" y="22" width="42" height="15" rx="3"
+                                    stroke="currentColor"
+                                    strokeWidth="1.8"
+                                />
+                                <path
+                                    d="M8 32 L15 28 L22 31 L30 25 L40 29"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div className="flex flex-row justify-between -mt-6">
                     <div className="my-5 flex gap-2">
                         {(["7", "14", "30"] as const).map((value) => (
                             <button
@@ -76,38 +146,55 @@ export function StatisticsPage({
                             </button>
                         ))}
                     </div>
-
                 </div>
 
-                <h3 className="mb-3 text-sm font-semibold text-(--color-text-secondary)">
-                    Pomiar poranny
-                </h3>
+                { !showSingleChart ? (
+                    <>
+                        <h3 className="mb-3 text-sm font-semibold text-(--color-text-secondary)">
+                            Pomiar poranny
+                        </h3>
 
-                <BloodPressureChart
-                    measurements={morningMeasurements}
-                    sysColor={"#F59E0B"}
-                    diaColor={"#0EA5E9"}
-                />
+                        <BloodPressureChart
+                            measurements={morningMeasurements}
+                            sysColor={"#F59E0B"}
+                            diaColor={"#0EA5E9"}
+                        />
 
-                <div className="mt-4 flex justify-center gap-6 text-sm">
-                    <span className="text-[#F59E0B] font-medium">● SYS</span>
-                    <span className="text-[#0EA5E9] font-medium">■ DIA</span>
-                </div>
+                        <div className="mt-4 flex justify-center gap-6 text-sm">
+                        <span className="text-[#F59E0B] font-medium">● SYS</span>
+                        <span className="text-[#0EA5E9] font-medium">■ DIA</span>
+                        </div>
 
-                <h3 className="mb-3 mt-2 text-sm font-semibold text-(--color-text-secondary)">
-                    Pomiar wieczorny
-                </h3>
+                        <h3 className="mb-3 mt-2 text-sm font-semibold text-(--color-text-secondary)">
+                            Pomiar wieczorny
+                        </h3>
 
-                <BloodPressureChart
-                    measurements={eveningMeasurements}
-                    sysColor={"#8B5CF6"}
-                    diaColor={"#0F766E"}
-                />
+                        <BloodPressureChart
+                            measurements={eveningMeasurements}
+                            sysColor={"#8B5CF6"}
+                            diaColor={"#0F766E"}
+                        />
 
-                <div className="mt-4 flex justify-center gap-6 text-sm">
-                    <span className="text-[#8B5CF6] font-medium">● SYS</span>
-                    <span className="text-[#0F766E] font-medium">■ DIA</span>
-                </div>
+                        <div className="mt-4 flex justify-center gap-6 text-sm">
+                            <span className="text-[#8B5CF6] font-medium">● SYS</span>
+                            <span className="text-[#0F766E] font-medium">■ DIA</span>
+                        </div>
+                    </>
+                ) : (
+                    <>
+                        <BloodPressureChart
+                            measurements={allPeriodMeasurements}
+                            sysColor={"#159C86"}
+                            diaColor={"#0EA5E9"}
+                        />
+
+                        <div className="mt-4 flex justify-center gap-6 text-sm">
+                            <span className="text-[#159C86] font-medium">● SYS</span>
+                            <span className="text-[#0EA5E9] font-medium">■ DIA</span>
+                        </div>
+                    </>
+                )}
+
             </Card>
 
             <div className="border-t border-(--color-border)">

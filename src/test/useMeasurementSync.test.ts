@@ -1,15 +1,19 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { db } from "../db/database";
-import { syncPendingMeasurements } from "../db/syncMeasurements";
 import {useMeasurementSync} from "../hooks/useMeasurementSync.ts";
+import {syncPendingMeasurements} from "../services/syncMeasurementService.ts";
 
 const { mockShowError } = vi.hoisted(() => ({
     mockShowError: vi.fn(),
 }));
 
-vi.mock("../db/syncMeasurements", () => ({
-    syncPendingMeasurements: vi.fn(),
+const { mockSync } = vi.hoisted(() => ({
+    mockSync: vi.fn(),
+}));
+
+vi.mock("../services/syncMeasurementService.ts", () => ({
+    syncPendingMeasurements: mockSync,
 }));
 
 vi.mock("../context/ErrorContext", () => ({

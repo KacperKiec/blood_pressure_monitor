@@ -4,7 +4,7 @@ import {
     History,
     Settings,
 } from "lucide-react";
-import type {NavigationTab} from "../../types/naviagation.ts";
+import type {NavigationTab} from "../../types/navigation.ts";
 
 interface NavigationProps {
     activeTab: NavigationTab;

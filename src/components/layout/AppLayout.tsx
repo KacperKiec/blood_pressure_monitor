@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Header } from "./Header";
 import { Navigation } from "./Navigation";
-import type {NavigationTab} from "../../types/naviagation.ts";
+import type {NavigationTab} from "../../types/navigation.ts";
 
 interface AppLayoutProps {
     children: ReactNode;

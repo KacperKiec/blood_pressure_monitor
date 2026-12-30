@@ -130,7 +130,7 @@ export function StatisticsPage({
                     </div>
                 </div>
 
-                <div className="flex flex-row justify-between -mt-6">
+                <div className="flex flex-row justify-between -mt-4">
                     <div className="my-5 flex gap-2">
                         {(["7", "14", "30"] as const).map((value) => (
                             <button

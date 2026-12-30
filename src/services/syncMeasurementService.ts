@@ -1,11 +1,9 @@
-import { db } from "./database";
-import { supabase } from "../lib/supabase";
-import { getOrCreateAnonymousUser } from "../lib/anonymousAuth";
-import {
-    getMeasurementsFromCloud,
-    upsertMeasurementToCloud,
-} from "./cloudMeasurementRepository";
-import { mergeCloudMeasurements } from "./measurementSyncRepository";
+import { supabaseService } from "./supabaseService.ts";
+import {db} from "../db/database.ts";
+import {mergeCloudMeasurements} from "../db/measurementSyncRepository.ts";
+import {getMeasurementsFromCloud, upsertMeasurementToCloud} from "../db/cloudMeasurementRepository.ts";
+import {getOrCreateAnonymousUser} from "./authService.ts";
+
 
 export interface SyncResult {
     synced: number;
@@ -40,7 +38,7 @@ async function performSync(): Promise<SyncResult> {
     const {
         data: { session },
         error: sessionError,
-    } = await supabase.auth.getSession();
+    } = await supabaseService.auth.getSession();
 
     if (sessionError) throw sessionError;
 

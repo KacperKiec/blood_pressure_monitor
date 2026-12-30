@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Sun, Moon } from "lucide-react";
-import { requestEmailLinking, requestLoginLink  } from "../lib/auth";
+import { requestEmailLinking, requestLoginLink  } from "../services/authService.ts";
 import { useError } from "../context/ErrorContext";
 import { useTheme } from "../context/ThemeContext";
 import type { User } from "@supabase/supabase-js";

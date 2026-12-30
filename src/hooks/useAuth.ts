@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import type { Session, User } from "@supabase/supabase-js";
 
 import { db } from "../db/database";
-import { supabase } from "../lib/supabase";
-import { signOut as signOutUser } from "../lib/auth";
+import { supabaseService } from "../services/supabaseService.ts";
+import { signOut as signOutUser } from "../services/authService.ts";
 import { useError } from "../context/ErrorContext";
 
 interface UseAuthReturn {
@@ -65,7 +65,7 @@ export function useAuth(): UseAuthReturn {
                     ) {
                         try {
                             const { data, error } =
-                                await supabase.functions.invoke(
+                                await supabaseService.functions.invoke(
                                     "confirm-anonymous-deletion",
                                     {
                                         body: {
@@ -128,7 +128,7 @@ export function useAuth(): UseAuthReturn {
 
         const {
             data: { subscription },
-        } = supabase.auth.onAuthStateChange((_event, newSession) => {
+        } = supabaseService.auth.onAuthStateChange((_event, newSession) => {
             window.setTimeout(() => {
                 void applySession(newSession);
             }, 0);
@@ -139,7 +139,7 @@ export function useAuth(): UseAuthReturn {
                 const {
                     data: { session: currentSession },
                     error,
-                } = await supabase.auth.getSession();
+                } = await supabaseService.auth.getSession();
 
                 if (error) throw error;
 
@@ -166,7 +166,7 @@ export function useAuth(): UseAuthReturn {
                 const {
                     data: { session: currentSession },
                     error: sessionError,
-                } = await supabase.auth.getSession();
+                } = await supabaseService.auth.getSession();
 
                 if (sessionError) throw sessionError;
                 if (!currentSession) return;
@@ -174,7 +174,7 @@ export function useAuth(): UseAuthReturn {
                 const {
                     data: { session: refreshedSession },
                     error: refreshError,
-                } = await supabase.auth.refreshSession();
+                } = await supabaseService.auth.refreshSession();
 
                 if (refreshError) throw refreshError;
 

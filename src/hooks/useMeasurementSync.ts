@@ -1,9 +1,8 @@
-
 import { useEffect, useRef, useState } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
 import { useError } from "../context/ErrorContext";
 import { db } from "../db/database";
-import { syncPendingMeasurements } from "../db/syncMeasurements";
+import {syncPendingMeasurements} from "../services/syncMeasurementService.ts";
 
 interface UseMeasurementSyncProps {
     enabled: boolean;

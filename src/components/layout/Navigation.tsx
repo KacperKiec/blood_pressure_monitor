@@ -1,4 +1,3 @@
-
 import {
     Home,
     ChartNoAxesCombined,
@@ -28,7 +27,7 @@ export function Navigation({
                                      onTabChange,
                                  }: NavigationProps) {
     return (
-        <nav className="fixed bottom-0 left-0 right-0 z-30 border-t border-gray-100 bg-white/95 px-2 pt-3 pb-[max(env(safe-area-inset-bottom),12px)] backdrop-blur">
+        <nav className="fixed bottom-0 left-0 right-0 z-30 border-t border-(--color-border) bg-(--color-card)/95 px-2 pt-3 pb-[max(env(safe-area-inset-bottom),12px)] backdrop-blur transition-colors duration-200">
             <div className="mx-auto flex max-w-2xl justify-around">
                 {items.map(({ id, label, icon: Icon }) => (
                     <button
@@ -38,8 +37,8 @@ export function Navigation({
                         aria-current={activeTab === id ? "page" : undefined}
                         className={`flex flex-col items-center gap-1 px-3 py-1 text-xs ${
                             activeTab === id
-                                ? "text-[#159C86]"
-                                : "text-gray-400"
+                                ? "text-(--color-primary)"
+                                : "text-(--color-text-secondary)"
                         }`}
                     >
                         <Icon size={22} />

@@ -106,8 +106,8 @@ export function MeasurementList({
                                 }`}
                                 className={`flex flex-1 items-center justify-center gap-2 rounded-xl border px-3 py-3 text-sm font-medium transition-colors ${
                                     isActive
-                                        ? "border-[#159C86] bg-[#159C86]/10 text-[#159C86]"
-                                        : "border-gray-200 bg-white text-gray-500 hover:bg-gray-50"
+                                        ? "border-(--color-primary) bg-(--color-primary)/10 text-(--color-primary)"
+                                        : "border-(--color-border) bg-(--color-card) text-(--color-text-secondary) hover:bg-(--color-background)"
                                 }`}
                             >
                                 {label}
@@ -143,10 +143,10 @@ export function MeasurementList({
                             )
                         )
                     }
-                    className="mt-3 w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-50"
+                    className="mt-3 w-full rounded-xl border border-(--color-border) bg-(--color-card) px-4 py-3 text-sm font-medium text-(--color-text-secondary) transition-colors hover:bg-(--color-background)"
                 >
                     Rozwiń więcej
-                    <span className="ml-1 text-gray-400">
+                    <span className="ml-1 text-(--color-text-secondary)">
                         ({sortedMeasurements.length - visibleCount})
                     </span>
                 </button>

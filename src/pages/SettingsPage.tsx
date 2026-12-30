@@ -1,7 +1,10 @@
 import { useState } from "react";
+import { Sun, Moon } from "lucide-react";
 import { requestEmailLinking, requestLoginLink  } from "../lib/auth";
 import { useError } from "../context/ErrorContext";
+import { useTheme } from "../context/ThemeContext";
 import type { User } from "@supabase/supabase-js";
+import {Card} from "../components/ui/Card.tsx";
 
 interface SettingsPageProps {
     user: User | null;
@@ -26,6 +29,7 @@ export function SettingsPage({
     const [loginEmail, setLoginEmail] = useState("");
     const [isLoginSending, setIsLoginSending] = useState(false);
     const [loginEmailSent, setLoginEmailSent] = useState(false);
+    const { darkMode, setDarkMode } = useTheme();
 
     async function handleEmailLinking(
         event: React.FormEvent<HTMLFormElement>
@@ -75,7 +79,7 @@ export function SettingsPage({
         return (
             <section>
                 <h1 className="text-2xl font-bold">Ustawienia</h1>
-                <p className="mt-2 text-sm text-gray-500">
+                <p className="mt-2 text-sm text-(--color-text-secondary)">
                     Sprawdzanie stanu konta...
                 </p>
             </section>
@@ -84,19 +88,44 @@ export function SettingsPage({
 
 
     return (
-        <section>
-            <h1 className="text-2xl font-bold">Ustawienia</h1>
+        <Card>
+            <div className="flex flex-row justify-between">
+                <h1 className="text-2xl font-bold">Ustawienia</h1>
 
-            <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-4 pt-2">
+                <button
+                    type="button"
+                    role="switch"
+                    aria-checked={darkMode}
+                    aria-label="Pora pomiaru"
+                    onClick={() => setDarkMode((prev) => !prev)}
+                    className={`relative flex h-8 w-15 items-center rounded-full mt-1 p-0.75 transition-colors duration-200 ${
+                        darkMode ? "bg-slate-600" : "bg-amber-400"
+                    }`}
+                >
+                        <span
+                            className={`h-6 w-6 rounded-full bg-white shadow-sm transition-transform duration-200 ease-in-out ${
+                                darkMode ? "translate-x-7.5" : "translate-x-0"
+                            }`}
+                        >
+                            {darkMode ? (
+                                <Moon size={15} className="text-slate-600 mt-1 ml-1" />
+                            ) : (
+                                <Sun size={15} className="text-amber-500 mt-1 ml-1" />
+                            )}
+                        </span>
+                </button>
+            </div>
+
+            <div className="mt-6 rounded-2xl border border-(--color-border) bg-(--color-card) p-4 pt-2">
                 {!user ? (
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-(--color-text-secondary)">
                         Brak aktywnej sesji użytkownika.
                     </p>
                 ) : (
                     <>
                         <div className="mt-3 space-y-3">
                             <div>
-                                <p className="text-sm text-gray-500">
+                                <p className="text-sm text-(--color-text-secondary)">
                                     Status konta
                                 </p>
                                 <p className="font-medium">
@@ -107,7 +136,7 @@ export function SettingsPage({
                             </div>
 
                             <div>
-                                <p className="text-sm text-gray-500">
+                                <p className="text-sm text-(--color-text-secondary)">
                                     Adres e-mail
                                 </p>
                                 <p className="font-medium">
@@ -119,7 +148,7 @@ export function SettingsPage({
                                 <button
                                     type="button"
                                     onClick={signOut}
-                                    className="mt-6 w-full rounded-xl border border-gray-300 px-4 py-3 font-medium text-gray-700 transition hover:bg-gray-50"
+                                    className="mt-6 w-full rounded-xl border border-(--color-border) px-4 py-3 font-medium text-(--color-text) transition-colors hover:bg-(--color-background)"
                                 >
                                     Wyloguj
                                 </button>
@@ -127,12 +156,12 @@ export function SettingsPage({
                         </div>
 
                         {isAnonymous && (
-                            <div className="mt-6 border-t border-gray-100 pt-5">
+                            <div className="mt-6 border-t border-(--color-border) pt-5">
                                 <h3 className="font-semibold">
                                     Zabezpiecz swoje konto
                                 </h3>
 
-                                <p className="mt-1 text-sm text-gray-500">
+                                <p className="mt-1 text-sm text-(--color-text-secondary)">
                                     Powiąż adres e-mail, aby móc odzyskać
                                     dostęp do swoich pomiarów na innym urządzeniu.
                                 </p>
@@ -160,14 +189,14 @@ export function SettingsPage({
                                             placeholder="twoj@email.com"
                                             required
                                             autoComplete="email"
-                                            className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                                            className="w-full rounded-xl border border-(--color-border) bg-(--color-background) px-4 py-3 text-sm text-(--color-text) outline-none transition-colors focus:border-(--color-primary) focus:ring-2 focus:ring-(--color-primary)/20"
                                         />
                                     </div>
 
                                     <button
                                         type="submit"
                                         disabled={isSending}
-                                        className="w-full rounded-xl bg-blue-600 px-4 py-3 font-medium text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                                        className="w-full rounded-xl bg-(--color-primary) px-4 py-3 font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                                     >
                                         {isSending
                                             ? "Wysyłanie..."
@@ -191,12 +220,12 @@ export function SettingsPage({
                 )}
 
                 {(!user || isAnonymous) && (
-                    <div className="mt-6 border-t border-gray-100 pt-5">
+                    <div className="mt-6 border-t border-(--color-border) pt-5">
                         <h3 className="font-semibold">
                             Masz już konto?
                         </h3>
 
-                        <p className="mt-1 text-sm text-gray-500">
+                        <p className="mt-1 text-sm text-(--color-text-secondary)">
                             Zaloguj się na istniejące konto, aby uzyskać dostęp
                             do zapisanych pomiarów.
                         </p>
@@ -224,14 +253,14 @@ export function SettingsPage({
                                     placeholder="twoj@email.com"
                                     required
                                     autoComplete="email"
-                                    className="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                                    className="w-full rounded-xl border border-(--color-border) bg-(--color-background) px-4 py-3 text-sm text-(--color-text) outline-none transition-colors focus:border-(--color-primary) focus:ring-2 focus:ring-(--color-primary)/20"
                                 />
                             </div>
 
                             <button
                                 type="submit"
                                 disabled={isLoginSending}
-                                className="w-full rounded-xl border border-gray-300 px-4 py-3 font-medium transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+                                className="w-full rounded-xl border border-(--color-border) px-4 py-3 font-medium text-(--color-text) transition-colors hover:bg-(--color-background) disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 {isLoginSending
                                     ? "Wysyłanie..."
@@ -252,17 +281,17 @@ export function SettingsPage({
                 )}
             </div>
 
-            <div className="mt-6 rounded-2xl border border-gray-200 bg-white p-4">
+            <div className="mt-6 rounded-2xl border border-(--color-border) bg-(--color-card) p-4">
                 <h3 className="font-semibold">Informacje o aplikacji</h3>
 
                 <div className="mt-3 space-y-2 text-sm">
                     <div className="flex justify-between">
-                        <span className="text-gray-500">Wersja</span>
+                        <span className="text-(--color-text-secondary)">Wersja</span>
                         <span className="font-medium">{__APP_VERSION__}</span>
                     </div>
 
                     <div className="flex justify-between">
-                        <span className="text-gray-500">Data wydania</span>
+                        <span className="text-(--color-text-secondary)">Data wydania</span>
                         <span className="font-medium">
                             {new Date(__BUILD_DATE__).toLocaleDateString("pl-PL")}
                         </span>
@@ -270,6 +299,6 @@ export function SettingsPage({
                 </div>
             </div>
 
-        </section>
+        </Card>
     );
 }

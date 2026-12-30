@@ -13,9 +13,9 @@ export function Button({
                            ...props
                        }: ButtonProps) {
     const variants = {
-        primary: "bg-[#159C86] text-white hover:bg-[#117F6E]",
-        secondary: "bg-[#E8F6F2] text-[#159C86]",
-        ghost: "bg-transparent text-gray-500 hover:bg-gray-100",
+        primary: "bg-[var(--color-primary)] text-white hover:opacity-90",
+        secondary: "bg-[var(--color-primary)]/10 text-[var(--color-primary)] hover:bg-[var(--color-primary)]/20",
+        ghost: "bg-transparent text-[var(--color-text-secondary)] hover:bg-[var(--color-background)]",
     };
 
     return (

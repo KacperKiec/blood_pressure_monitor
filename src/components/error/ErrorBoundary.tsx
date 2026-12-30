@@ -32,20 +32,20 @@ export class ErrorBoundary extends Component<
     render() {
         if (this.state.hasError) {
             return (
-                <div className="flex min-h-screen items-center justify-center bg-[#F7F9FA] px-5">
-                    <div className="w-full max-w-md rounded-3xl bg-white p-8 text-center shadow-sm">
-                        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-red-50">
+                <div className="flex min-h-screen items-center justify-center bg-(--color-background) px-5">
+                    <div className="w-full max-w-md rounded-3xl bg-(--color-card) p-8 text-center shadow-sm">
+                        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-red-50 dark:bg-red-400/10">
                             <AlertTriangle
                                 size={30}
                                 className="text-red-500"
                             />
                         </div>
 
-                        <h1 className="text-xl font-bold text-gray-900">
+                        <h1 className="text-xl font-bold text-(--color-text)">
                             Coś poszło nie tak
                         </h1>
 
-                        <p className="mt-3 text-sm leading-6 text-gray-500">
+                        <p className="mt-3 text-sm leading-6 text-(--color-text-secondary)">
                             Wystąpił nieoczekiwany problem podczas wyświetlania
                             aplikacji. Spróbuj uruchomić ją ponownie.
                         </p>
@@ -53,7 +53,7 @@ export class ErrorBoundary extends Component<
                         <button
                             type="button"
                             onClick={this.handleReload}
-                            className="mt-7 flex w-full items-center justify-center gap-2 rounded-xl bg-[#159C86] px-4 py-3 font-semibold text-white transition hover:bg-[#128674]"
+                            className="mt-7 flex w-full items-center justify-center gap-2 rounded-xl bg-(--color-primary) px-4 py-3 font-semibold text-white transition hover:opacity-90"
                         >
                             <RefreshCw size={18} />
                             Odśwież aplikację

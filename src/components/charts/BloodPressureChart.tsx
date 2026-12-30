@@ -8,7 +8,7 @@ import {
     CartesianGrid,
     Tooltip,
 } from "recharts";
-import { useEffect, useState, useId } from "react";
+import { useId } from "react";
 import type { Measurement } from "../../types/measurement";
 import {
     getSystolicLevel,
@@ -42,7 +42,6 @@ export function BloodPressureChart({
                                        sysColor,
                                        diaColor,
                                    }: BloodPressureChartProps) {
-    const [linesAnimated, setLinesAnimated] = useState(false);
     const chartId = useId();
     const data = [...measurements]
         .reverse()
@@ -57,15 +56,11 @@ export function BloodPressureChart({
 
     if (data.length === 0) {
         return (
-            <div className="flex h-64 items-center justify-center text-sm text-gray-400">
+            <div className="flex h-64 items-center justify-center text-sm text-(--color-text-secondary)">
                 Brak danych do wyświetlenia wykresu.
             </div>
         );
     }
-
-    useEffect(() => {
-        setLinesAnimated(false);
-    }, [measurements]);
 
     return (
         <div className="h-64 w-full">
@@ -84,24 +79,43 @@ export function BloodPressureChart({
                     </defs>
 
                     <CartesianGrid
-                        stroke="#EDF0F2"
+                        stroke="var(--color-border)"
                         vertical={false}
                     />
 
                     <XAxis
                         dataKey="date"
-                        tick={{ fontSize: 11 }}
+                        tick={{ fontSize: 11, fill: "var(--color-text-secondary)" }}
+                        axisLine={{ stroke: "var(--color-border)" }}
+                        tickLine={{ stroke: "var(--color-border)" }}
                     />
 
                     <YAxis
                         domain={["auto", "auto"]}
-                        tick={{ fontSize: 11 }}
+                        tick={{ fontSize: 11, fill: "var(--color-text-secondary)" }}
+                        axisLine={{ stroke: "var(--color-border)" }}
+                        tickLine={{ stroke: "var(--color-border)" }}
                     />
 
                     <Tooltip
                         itemSorter={(item) =>
                             item.dataKey === "SYS" ? -1 : 1
                         }
+                        contentStyle={{
+                            backgroundColor: "var(--color-card)",
+                            border: "1px solid var(--color-border)",
+                            borderRadius: "12px",
+                            color: "var(--color-text)",
+                            boxShadow: "0 4px 12px rgba(0, 0, 0, 0.12)",
+                        }}
+                        labelStyle={{
+                            color: "var(--color-text-secondary)",
+                            marginBottom: "4px",
+                        }}
+                        itemStyle={{
+                            color: "var(--color-text)",
+                            padding: "2px 0",
+                        }}
                     />
 
                     <Area
@@ -112,8 +126,9 @@ export function BloodPressureChart({
                         baseValue="dataMin"
                         tooltipType="none"
                         activeDot={false}
-                        isAnimationActive={false}
-                        fillOpacity={linesAnimated ? 1 : 0}
+                        isAnimationActive={true}
+                        animationDuration={1200}
+                        animationEasing="ease-in-out"
                     />
 
                     <Area
@@ -124,8 +139,9 @@ export function BloodPressureChart({
                         baseValue="dataMin"
                         tooltipType="none"
                         activeDot={false}
-                        isAnimationActive={false}
-                        fillOpacity={linesAnimated ? 1 : 0}
+                        isAnimationActive={true}
+                        animationDuration={1200}
+                        animationEasing="ease-in-out"
                     />
 
                     {/* SYS */}
@@ -183,7 +199,6 @@ export function BloodPressureChart({
                         stroke={diaColor}
                         strokeWidth={2}
                         animationDuration={1200}
-                        onAnimationEnd={() => setLinesAnimated(true)}
                         dot={(props) => {
                             const { cx, cy, payload } = props;
 

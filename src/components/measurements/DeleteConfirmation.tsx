@@ -21,10 +21,10 @@ export function DeleteConfirmation({
                 if (event.target === event.currentTarget) onClose();
             }}
         >
-            <div className="w-full max-w-md rounded-t-3xl bg-white p-6 shadow-2xl sm:rounded-3xl">
+            <div className="w-full max-w-md rounded-t-3xl bg-(--color-card) p-6 text-(--color-text) shadow-2xl sm:rounded-3xl">
 
                 <div className="mb-5 flex flex-col items-center text-center">
-                    <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-50">
+                    <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-50 dark:bg-red-400/10">
                         <svg
                             xmlns="http://www.w3.org/2000/svg"
                             viewBox="0 0 24 24"
@@ -41,13 +41,13 @@ export function DeleteConfirmation({
                         </svg>
                     </div>
 
-                    <h3 className="text-xl font-bold text-gray-900">
+                    <h3 className="text-xl font-bold text-(--color-text)">
                         Usunąć pomiar?
                     </h3>
 
                 </div>
 
-                <div className="mb-6 rounded-2xl border border-gray-100 bg-gray-50 p-3">
+                <div className="mb-6 rounded-2xl border border-(--color-border) bg-(--color-background) p-3">
                     <MeasurementCard
                         measurement={measurement}
                         showActions={false}

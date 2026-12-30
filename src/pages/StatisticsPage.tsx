@@ -52,7 +52,7 @@ export function StatisticsPage({
         <>
             <section>
                 <h1 className="text-2xl font-bold">Statystyki</h1>
-                <p className="mt-1 text-sm text-gray-500">
+                <p className="mt-1 text-sm text-(--color-text-secondary)">
                     Historia Twoich pomiarów
                 </p>
             </section>
@@ -68,8 +68,8 @@ export function StatisticsPage({
                                 onClick={() => setPeriod(value)}
                                 className={`rounded-full px-4 py-2 text-sm transition-colors ${
                                     period === value
-                                        ? "bg-[#159C86] text-white"
-                                        : "bg-gray-100 text-gray-500 hover:bg-gray-200"
+                                        ? "bg-(--color-primary) text-white"
+                                        : "bg-(--color-background) text-(--color-text-secondary) hover:opacity-80"
                                 }`}
                             >
                                 {value} dni
@@ -79,7 +79,7 @@ export function StatisticsPage({
 
                 </div>
 
-                <h3 className="mb-3 text-sm font-semibold text-gray-600">
+                <h3 className="mb-3 text-sm font-semibold text-(--color-text-secondary)">
                     Pomiar poranny
                 </h3>
 
@@ -94,7 +94,7 @@ export function StatisticsPage({
                     <span className="text-[#0EA5E9] font-medium">■ DIA</span>
                 </div>
 
-                <h3 className="mb-3 mt-2 text-sm font-semibold text-gray-600">
+                <h3 className="mb-3 mt-2 text-sm font-semibold text-(--color-text-secondary)">
                     Pomiar wieczorny
                 </h3>
 
@@ -110,12 +110,12 @@ export function StatisticsPage({
                 </div>
             </Card>
 
-            <div className="border-t border-gray-100">
-                <h3 className="mb-3 text-sm font-semibold text-gray-700">
+            <div className="border-t border-(--color-border)">
+                <h3 className="mb-3 mt-2 text-sm font-semibold text-(--color-text)">
                     Zakresy ciśnienia
                 </h3>
 
-                <p className="mb-3 text-xs text-gray-400">
+                <p className="mb-3 text-xs text-(--color-text-secondary)">
                     Orientacyjne progi SYS / DIA (mmHg)
                 </p>
 
@@ -129,13 +129,13 @@ export function StatisticsPage({
                         <div key={item.label} className="flex items-center gap-3">
                             <span className={`h-3 w-3 rounded-sm ${item.color}`} />
 
-                            <span className="flex-1 text-sm text-gray-600">
-                    {item.label}
-                </span>
+                            <span className="flex-1 text-sm text-(--color-text-secondary)">
+                                {item.label}
+                            </span>
 
-                            <span className="text-sm font-medium text-gray-500">
-                    {item.value}
-                </span>
+                                        <span className="text-sm font-medium text-(--color-text-secondary)">
+                                {item.value}
+                            </span>
                         </div>
                     ))}
                 </div>
@@ -163,7 +163,7 @@ export function StatisticsPage({
                 />
             </div>
 
-            <p className="mt-2 text-center text-xs text-gray-400">
+            <p className="mt-2 text-center text-xs text-(--color-text-secondary)">
                 Średnia z {allPeriodMeasurements.length} pomiarów · ostatnie {period} dni
             </p>
         </>
@@ -179,19 +179,18 @@ interface StatCardProps {
 function StatCard({ label, value, color }: StatCardProps) {
     return (
         <Card>
-            <p className="text-xs text-gray-500">{label}</p>
-
+            <p className="text-xs text-(--color-text-secondary)">{label}</p>
             <p
                 className={`mt-2 text-3xl font-bold ${
                     value === null
-                        ? "text-gray-300"
-                        : color ?? "text-gray-900"
+                        ? "text-(--color-text-secondary)"
+                        : color ?? "text-(--color-text)"
                 }`}
             >
                 {value ?? "—"}
             </p>
 
-            <p className="text-xs text-gray-400">mmHg</p>
+            <p className="text-xs text-(--color-text-secondary)">mmHg</p>
         </Card>
     );
 }

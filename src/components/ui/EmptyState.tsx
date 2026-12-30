@@ -11,9 +11,9 @@ export function EmptyState({
                            }: EmptyStateProps) {
     return (
         <div className="flex flex-col items-center py-10 text-center">
-            <Activity size={32} className="text-gray-300" />
+            <Activity size={32} className="text-(--color-text-secondary) opacity-50" />
             <h3 className="mt-3 font-semibold">{title}</h3>
-            <p className="mt-1 text-sm text-gray-400">
+            <p className="mt-1 text-sm text-(--color-text-secondary)">
                 {description}
             </p>
         </div>

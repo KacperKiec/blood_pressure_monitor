@@ -51,7 +51,7 @@ export function ErrorProvider({ children }: { children: ReactNode }) {
         <ErrorContext.Provider value={{ showError }}>
             {children}
 
-            <div className="fixed top-4 left-0 right-0 z-[100] mx-auto flex max-w-lg flex-col gap-2 px-4">
+            <div className="fixed top-4 left-0 right-0 z-100 mx-auto flex max-w-lg flex-col gap-2 px-4">
                 {errors.map((error) => (
                     <ErrorToast
                         key={error.id}
@@ -79,14 +79,14 @@ function ErrorToast({
     return (
         <div
             role="alert"
-            className="flex items-start gap-3 rounded-2xl border border-red-200 bg-white p-4 shadow-lg"
+            className="flex items-start gap-3 rounded-2xl border border-red-200 dark:border-red-400/30 bg-(--color-card) p-4 text-(--color-text) shadow-lg"
         >
             <AlertCircle
                 size={22}
                 className="mt-0.5 shrink-0 text-red-500"
             />
 
-            <p className="flex-1 text-sm font-medium text-gray-800">
+            <p className="flex-1 text-sm font-medium text-(--color-text)">
                 {error.message}
             </p>
 
@@ -94,7 +94,7 @@ function ErrorToast({
                 type="button"
                 onClick={onClose}
                 aria-label="Zamknij komunikat"
-                className="shrink-0 text-gray-400 transition hover:text-gray-700"
+                className="shrink-0 text-(--color-text-secondary) transition-colors hover:text-(--color-text)"
             >
                 <X size={18} />
             </button>

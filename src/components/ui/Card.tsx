@@ -11,7 +11,7 @@ export function Card({
                      }: CardProps) {
     return (
         <section
-            className={`rounded-3xl bg-white p-5 shadow-sm ${className}`}
+            className={`rounded-3xl bg-(--color-card) p-5 shadow-sm ${className}`}
         >
             {children}
         </section>

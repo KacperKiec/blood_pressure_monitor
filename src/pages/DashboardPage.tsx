@@ -23,7 +23,7 @@ export function DashboardPage({
     return (
         <>
             <section>
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-(--color-text-secondary)">
                     Twój dziennik zdrowia
                 </p>
                 <h1 className="mt-1 text-2xl font-bold">
@@ -41,7 +41,7 @@ export function DashboardPage({
                     <h2 className="font-bold">Ostatnie pomiary</h2>
                     <button
                         onClick={onShowHistory}
-                        className="text-sm font-medium text-[#159C86]"
+                        className="text-sm font-medium text-(--color-primary) transition-opacity hover:opacity-75"
                     >
                         Zobacz wszystkie
                     </button>

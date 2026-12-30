@@ -16,8 +16,8 @@ export function LatestMeasurement({
     return (
         <Card>
             <div>
-                <p className="text-sm text-gray-500">Ostatni pomiar</p>
-                <p className="mt-1 text-xs text-gray-400">
+                <p className="text-sm text-(--color-text-secondary)">Ostatni pomiar</p>
+                <p className="mt-1 text-xs text-(--color-text-secondary)">
                     {measurement
                         ? `${formatDate(measurement.measuredAt)}, ${formatTime(measurement.measuredAt)}`
                         : "Brak danych"}
@@ -27,27 +27,27 @@ export function LatestMeasurement({
             {measurement ? (
                 <>
                     <div className="mt-6 grid grid-cols-2 gap-3">
-                        <div className="rounded-2xl bg-[#EDF5FF] p-4">
+                        <div className="rounded-2xl border border-blue-200/50 bg-blue-50 p-4 dark:border-blue-400/20 dark:bg-blue-400/10">
                             <p className="text-sm font-medium text-blue-600">SYS</p>
-                            <p className="mt-1 text-4xl font-bold text-blue-700">
+                            <p className="mt-1 text-4xl font-bold text-blue-700 dark:text-(--color-text)">
                                 {measurement.sys}
                             </p>
                             <p className="text-xs text-blue-500">mmHg</p>
                         </div>
 
-                        <div className="rounded-2xl bg-[#FFF0F2] p-4">
+                        <div className="rounded-2xl border border-rose-200/50 bg-rose-50 p-4 dark:border-rose-400/20 dark:bg-rose-400/10">
                             <p className="text-sm font-medium text-rose-500">DIA</p>
-                            <p className="mt-1 text-4xl font-bold text-rose-600">
+                            <p className="mt-1 text-4xl font-bold text-rose-600 dark:text-(--color-text)">
                                 {measurement.dia}
                             </p>
                             <p className="text-xs text-rose-400">mmHg</p>
                         </div>
                     </div>
 
-                    <div className="mt-3 flex items-center justify-between rounded-2xl bg-[#F8FAFB] p-4">
+                    <div className="mt-3 flex items-center justify-between rounded-2xl bg-(--color-background) p-4">
                         <div className="flex items-center gap-3">
                             <Heart className="text-rose-400" size={20} />
-                            <span className="text-sm text-gray-600">Tętno</span>
+                            <span className="text-sm text-(--color-text-secondary)">Tętno</span>
                         </div>
                         <span className="font-bold">
               {measurement.pulse} BPM
@@ -55,7 +55,7 @@ export function LatestMeasurement({
                     </div>
                 </>
             ) : (
-                <p className="py-8 text-center text-gray-400">
+                <p className="py-8 text-center text-(--color-text-secondary)">
                     Dodaj swój pierwszy pomiar.
                 </p>
             )}

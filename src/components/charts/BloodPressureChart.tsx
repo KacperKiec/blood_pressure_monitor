@@ -8,7 +8,7 @@ import {
     CartesianGrid,
     Tooltip,
 } from "recharts";
-
+import { useId } from "react";
 import type { Measurement } from "../../types/measurement";
 import {
     getSystolicLevel,
@@ -17,6 +17,8 @@ import {
 
 interface BloodPressureChartProps {
     measurements: Measurement[];
+    sysColor: string;
+    diaColor: string;
 }
 
 const getLevelColor = (value: number, type: "sys" | "dia") => {
@@ -37,7 +39,10 @@ const getLevelColor = (value: number, type: "sys" | "dia") => {
 
 export function BloodPressureChart({
                                        measurements,
+                                       sysColor,
+                                       diaColor,
                                    }: BloodPressureChartProps) {
+    const chartId = useId();
     const data = [...measurements]
         .reverse()
         .map((item) => ({
@@ -51,7 +56,7 @@ export function BloodPressureChart({
 
     if (data.length === 0) {
         return (
-            <div className="flex h-64 items-center justify-center text-sm text-gray-400">
+            <div className="flex h-64 items-center justify-center text-sm text-(--color-text-secondary)">
                 Brak danych do wyświetlenia wykresu.
             </div>
         );
@@ -62,60 +67,81 @@ export function BloodPressureChart({
             <ResponsiveContainer width="100%" height="100%">
                 <ComposedChart data={data}>
                     <defs>
-                        <linearGradient id="sysGradient" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#8B5CF6" stopOpacity={0.25} />
-                            <stop offset="100%" stopColor="#8B5CF6" stopOpacity={0.01} />
+                        <linearGradient id={`${chartId}-sysGradient`} x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor={sysColor} stopOpacity={0.25} />
+                            <stop offset="100%" stopColor={sysColor} stopOpacity={0.01} />
                         </linearGradient>
 
-                        <linearGradient id="diaGradient" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#0F766E" stopOpacity={0.20} />
-                            <stop offset="100%" stopColor="#0F766E" stopOpacity={0.01} />
+                        <linearGradient id={`${chartId}-diaGradient`} x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor={diaColor} stopOpacity={0.20} />
+                            <stop offset="100%" stopColor={diaColor} stopOpacity={0.01} />
                         </linearGradient>
                     </defs>
 
                     <CartesianGrid
-                        stroke="#EDF0F2"
+                        stroke="var(--color-border)"
                         vertical={false}
                     />
 
                     <XAxis
                         dataKey="date"
-                        tick={{ fontSize: 11 }}
+                        tick={{ fontSize: 11, fill: "var(--color-text-secondary)" }}
+                        axisLine={{ stroke: "var(--color-border)" }}
+                        tickLine={{ stroke: "var(--color-border)" }}
                     />
 
                     <YAxis
                         domain={["auto", "auto"]}
-                        tick={{ fontSize: 11 }}
+                        tick={{ fontSize: 11, fill: "var(--color-text-secondary)" }}
+                        axisLine={{ stroke: "var(--color-border)" }}
+                        tickLine={{ stroke: "var(--color-border)" }}
                     />
 
                     <Tooltip
                         itemSorter={(item) =>
                             item.dataKey === "SYS" ? -1 : 1
                         }
+                        contentStyle={{
+                            backgroundColor: "var(--color-card)",
+                            border: "1px solid var(--color-border)",
+                            borderRadius: "12px",
+                            color: "var(--color-text)",
+                            boxShadow: "0 4px 12px rgba(0, 0, 0, 0.12)",
+                        }}
+                        labelStyle={{
+                            color: "var(--color-text-secondary)",
+                            marginBottom: "4px",
+                        }}
+                        itemStyle={{
+                            color: "var(--color-text)",
+                            padding: "2px 0",
+                        }}
                     />
 
-                    {/* Gradient under SYS */}
                     <Area
                         type="monotone"
                         dataKey="SYS"
                         stroke="none"
-                        fill="url(#sysGradient)"
+                        fill={`url(#${chartId}-sysGradient)`}
                         baseValue="dataMin"
                         tooltipType="none"
                         activeDot={false}
-                        isAnimationActive={false}
+                        isAnimationActive={true}
+                        animationDuration={1200}
+                        animationEasing="ease-in-out"
                     />
 
-                    {/* Gradient under DIA */}
                     <Area
                         type="monotone"
                         dataKey="DIA"
                         stroke="none"
-                        fill="url(#diaGradient)"
+                        fill={`url(#${chartId}-diaGradient)`}
                         baseValue="dataMin"
                         tooltipType="none"
                         activeDot={false}
-                        isAnimationActive={false}
+                        isAnimationActive={true}
+                        animationDuration={1200}
+                        animationEasing="ease-in-out"
                     />
 
                     {/* SYS */}
@@ -123,8 +149,9 @@ export function BloodPressureChart({
                         type="monotone"
                         dataKey="SYS"
                         name="Skurczowe"
-                        stroke="#8B5CF6"
+                        stroke={sysColor}
                         strokeWidth={2}
+                        animationDuration={1200}
                         dot={(props) => {
                             const { cx, cy, payload } = props;
 
@@ -139,7 +166,7 @@ export function BloodPressureChart({
                                     cy={cy}
                                     r={5}
                                     fill={getLevelColor(payload.SYS, "sys")}
-                                    stroke="#8B5CF6"
+                                    stroke={sysColor}
                                     strokeWidth={2}
                                 />
                             );
@@ -157,7 +184,7 @@ export function BloodPressureChart({
                                     cy={cy}
                                     r={7}
                                     fill={getLevelColor(payload.SYS, "sys")}
-                                    stroke="#8B5CF6"
+                                    stroke={sysColor}
                                     strokeWidth={2}
                                 />
                             );
@@ -169,8 +196,9 @@ export function BloodPressureChart({
                         type="monotone"
                         dataKey="DIA"
                         name="Rozkurczowe"
-                        stroke="#0F766E"
+                        stroke={diaColor}
                         strokeWidth={2}
+                        animationDuration={1200}
                         dot={(props) => {
                             const { cx, cy, payload } = props;
 
@@ -187,7 +215,7 @@ export function BloodPressureChart({
                                     height={8}
                                     rx={1}
                                     fill={getLevelColor(payload.DIA, "dia")}
-                                    stroke="#0F766E"
+                                    stroke={diaColor}
                                     strokeWidth={2}
                                 />
                             );
@@ -207,7 +235,7 @@ export function BloodPressureChart({
                                     height={12}
                                     rx={2}
                                     fill={getLevelColor(payload.DIA, "dia")}
-                                    stroke="#0F766E"
+                                    stroke={diaColor}
                                     strokeWidth={2}
                                 />
                             );

@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 import { ErrorProvider } from "./context/ErrorContext";
+import { ThemeProvider } from "./context/ThemeContext";
 import {ErrorBoundary} from "./components/error/ErrorBoundary.tsx";
 import { registerSW } from "virtual:pwa-register";
 
@@ -12,10 +13,12 @@ registerSW({
 
 createRoot(document.getElementById('root')!).render(
     <StrictMode>
-        <ErrorProvider>
-            <ErrorBoundary>
-                <App />
-            </ErrorBoundary>
-        </ErrorProvider>
+        <ThemeProvider>
+            <ErrorProvider>
+                <ErrorBoundary>
+                    <App />
+                </ErrorBoundary>
+            </ErrorProvider>
+        </ThemeProvider>
     </StrictMode>,
 )

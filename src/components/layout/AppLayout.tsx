@@ -15,7 +15,7 @@ export function AppLayout({
                               onTabChange,
                           }: AppLayoutProps) {
     return (
-        <div className="min-h-screen bg-[#F7F9FA] pb-28">
+        <div className="min-h-screen bg-(--color-background) pb-28 transition-colors duration-200">
             <div className="mx-auto max-w-2xl">
                 <Header />
 

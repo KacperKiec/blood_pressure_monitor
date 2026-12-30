@@ -14,6 +14,15 @@ interface MeasurementFormProps {
     onClose: () => void;
 }
 
+const toLocalDateTime = (date: string) => {
+    const localDate = new Date(date);
+    const offset = localDate.getTimezoneOffset() * 60000;
+
+    return new Date(localDate.getTime() - offset)
+        .toISOString()
+        .slice(0, 16);
+};
+
 export function MeasurementForm({
                                     measurement,
                                     onSave,
@@ -30,7 +39,7 @@ export function MeasurementForm({
         setSys(measurement ? String(measurement.sys) : "");
         setDia(measurement ? String(measurement.dia) : "");
         setPulse(measurement ? String(measurement.pulse) : "");
-        setMeasuredAt(measurement?.measuredAt ?? getCurrentDateTime());
+        setMeasuredAt(measurement ? toLocalDateTime(measurement.measuredAt) : getCurrentDateTime());
         setError("");
     }, [measurement]);
 
@@ -71,14 +80,14 @@ export function MeasurementForm({
         >
             <form
                 onSubmit={handleSubmit}
-                className="w-full max-w-lg rounded-t-3xl bg-white p-6 pb-10 shadow-xl sm:rounded-3xl"
+                className="w-full max-w-lg rounded-t-3xl bg-(--color-card) p-6 pb-10 text-(--color-text) shadow-xl sm:rounded-3xl"
             >
                 <div className="mb-6 flex items-center justify-between">
                     <h2 className="text-xl font-bold">
                         {measurement ? "Edytuj pomiar" : "Nowy pomiar"}
                     </h2>
                     <button type="button" onClick={onClose} aria-label="Zamknij">
-                        <X className="text-gray-400" />
+                        <X className="text-(--color-text-secondary)" />
                     </button>
                 </div>
 
@@ -89,16 +98,16 @@ export function MeasurementForm({
 
                 <NumberInput label="Puls (BPM)" value={pulse} onChange={setPulse} />
 
-                <label className="mt-2 block text-sm font-medium text-gray-600">
+                <label className="mt-2 block text-sm font-medium text-(--color-text-secondary)">
                     Data i godzina
-                    <div className="mt-2 flex items-center gap-2 rounded-xl border border-gray-200 px-3">
-                        <CalendarDays size={18} className="text-gray-400" />
+                    <div className="mt-2 flex items-center gap-2 rounded-xl border border-(--color-border) bg-(--color-background) px-3">
+                        <CalendarDays size={18} className="text-(--color-text-secondary)" />
                         <input
                             required
                             type="datetime-local"
                             value={measuredAt}
                             onChange={(event) => setMeasuredAt(event.target.value)}
-                            className="w-full bg-transparent py-3 outline-none"
+                            className="w-full bg-transparent py-3 text-(--color-text) outline-none"
                         />
                     </div>
                 </label>
@@ -129,7 +138,7 @@ function NumberInput({
                          onChange,
                      }: NumberInputProps) {
     return (
-        <label className="mb-4 block text-sm font-medium text-gray-600">
+        <label className="mb-4 block text-sm font-medium text-(--color-text-secondary)">
             {label}
             <input
                 required
@@ -138,7 +147,7 @@ function NumberInput({
                 value={value}
                 onChange={(event) => onChange(event.target.value)}
                 placeholder="0"
-                className="mt-2 w-full rounded-xl border border-gray-200 bg-[#FAFBFC] px-4 py-3 text-lg font-semibold outline-none focus:border-[#159C86]"
+                className="mt-2 w-full rounded-xl border border-(--color-border) bg-(--color-background) px-4 py-3 text-lg font-semibold text-(--color-text) outline-none transition-colors focus:border-(--color-primary)"
             />
         </label>
     );

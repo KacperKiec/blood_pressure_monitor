@@ -17,20 +17,31 @@ export function StatisticsPage({
                                }: StatisticsPageProps) {
     const [period, setPeriod] = useState<MeasurementPeriod>("14");
 
-    const filtered = useMemo(() => {
+    const { morningMeasurements, eveningMeasurements, allPeriodMeasurements } = useMemo(() => {
         const cutoff = Date.now() - Number(period) * 86400000;
 
-        return measurements.filter(
+        const allPeriodMeasurements = measurements.filter(
             (item) => new Date(item.measuredAt).getTime() >= cutoff
         );
+
+        const morningMeasurements = allPeriodMeasurements.filter((item) => {
+            return new Date(item.measuredAt).getHours() < 14;
+        });
+
+        const eveningMeasurements = allPeriodMeasurements.filter((item) => {
+            return new Date(item.measuredAt).getHours() >= 14;
+
+        });
+
+        return { morningMeasurements, eveningMeasurements, allPeriodMeasurements };
     }, [measurements, period]);
 
     const average = (key: "sys" | "dia"): number | null => {
-        if (!filtered.length) return null;
+        if (!allPeriodMeasurements.length) return null;
 
         return Math.round(
-            filtered.reduce((sum, item) => sum + item[key], 0) /
-            filtered.length
+            allPeriodMeasurements.reduce((sum, item) => sum + item[key], 0) /
+            allPeriodMeasurements.length
         );
     };
 
@@ -49,23 +60,49 @@ export function StatisticsPage({
             <Card>
                 <h2 className="font-bold">Ciśnienie krwi</h2>
 
-                <div className="my-5 flex gap-2">
-                    {(["7", "14", "30"] as const).map((value) => (
-                        <button
-                            key={value}
-                            onClick={() => setPeriod(value)}
-                            className={`rounded-full px-4 py-2 text-sm transition-colors ${
-                                period === value
-                                    ? "bg-[#159C86] text-white"
-                                    : "bg-gray-100 text-gray-500 hover:bg-gray-200"
-                            }`}
-                        >
-                            {value} dni
-                        </button>
-                    ))}
+                <div className="flex flex-row justify-between">
+                    <div className="my-5 flex gap-2">
+                        {(["7", "14", "30"] as const).map((value) => (
+                            <button
+                                key={value}
+                                onClick={() => setPeriod(value)}
+                                className={`rounded-full px-4 py-2 text-sm transition-colors ${
+                                    period === value
+                                        ? "bg-[#159C86] text-white"
+                                        : "bg-gray-100 text-gray-500 hover:bg-gray-200"
+                                }`}
+                            >
+                                {value} dni
+                            </button>
+                        ))}
+                    </div>
+
                 </div>
 
-                <BloodPressureChart measurements={filtered} />
+                <h3 className="mb-3 text-sm font-semibold text-gray-600">
+                    Pomiar poranny
+                </h3>
+
+                <BloodPressureChart
+                    measurements={morningMeasurements}
+                    sysColor={"#F59E0B"}
+                    diaColor={"#0EA5E9"}
+                />
+
+                <div className="mt-4 flex justify-center gap-6 text-sm">
+                    <span className="text-[#F59E0B] font-medium">● SYS</span>
+                    <span className="text-[#0EA5E9] font-medium">■ DIA</span>
+                </div>
+
+                <h3 className="mb-3 mt-2 text-sm font-semibold text-gray-600">
+                    Pomiar wieczorny
+                </h3>
+
+                <BloodPressureChart
+                    measurements={eveningMeasurements}
+                    sysColor={"#8B5CF6"}
+                    diaColor={"#0F766E"}
+                />
 
                 <div className="mt-4 flex justify-center gap-6 text-sm">
                     <span className="text-[#8B5CF6] font-medium">● SYS</span>
@@ -127,7 +164,7 @@ export function StatisticsPage({
             </div>
 
             <p className="mt-2 text-center text-xs text-gray-400">
-                Średnia z {filtered.length} pomiarów · ostatnie {period} dni
+                Średnia z {allPeriodMeasurements.length} pomiarów · ostatnie {period} dni
             </p>
         </>
     );

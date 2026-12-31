@@ -77,13 +77,13 @@ describe("exportService", () => {
     });
 
     describe("exportMeasurementsToXLSX", () => {
-        it("should export all measurements to XLSX", () => {
+        it("should export all measurements to XLSX", async () => {
             const measurements = [
                 createMeasurement("1", "2026-12-30T08:00:00"),
                 createMeasurement("2", "2026-12-30T19:00:00"),
             ];
 
-            exportMeasurementsToXLSX(measurements);
+            await exportMeasurementsToXLSX(measurements);
 
             expect(mocks.jsonToSheet).toHaveBeenCalledWith([
                 {
@@ -112,8 +112,8 @@ describe("exportService", () => {
             );
         });
 
-        it("should export an empty list", () => {
-            exportMeasurementsToXLSX([]);
+        it("should export an empty list", async () => {
+            await exportMeasurementsToXLSX([]);
 
             expect(mocks.jsonToSheet).toHaveBeenCalledWith([]);
             expect(mocks.writeFile).toHaveBeenCalledTimes(1);

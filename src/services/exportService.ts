@@ -1,6 +1,3 @@
-import * as XLSX from "xlsx";
-import jsPDF from "jspdf";
-import autoTable from "jspdf-autotable";
 import type { Measurement } from "../types/measurement";
 
 interface PDFCharts {
@@ -9,9 +6,11 @@ interface PDFCharts {
     evening: string;
 }
 
-export function exportMeasurementsToXLSX(
+export async function exportMeasurementsToXLSX(
     measurements: Measurement[]
 ) {
+    const XLSX = await import("xlsx");
+
     const data = measurements.map((measurement) => ({
         "Data pomiaru": new Date(measurement.measuredAt).toLocaleString("pl-PL"),
         "SYS": measurement.sys,
@@ -39,6 +38,10 @@ export async function exportMeasurementsToPDF(
     measurements: Measurement[],
     charts: PDFCharts
 ) {
+    const [{ default: jsPDF }, { default: autoTable }] = await Promise.all([
+        import("jspdf"),
+        import("jspdf-autotable"),
+    ]);
     const doc = new jsPDF();
 
     const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
@@ -130,7 +133,9 @@ export async function exportMeasurementsToPDF(
     doc.save("raport-pomiarow.pdf");
 }
 
-async function loadRobotoFont(doc: jsPDF) {
+async function loadRobotoFont(
+    doc: InstanceType<typeof import("jspdf").default>
+) {
     const response = await fetch("/fonts/Roboto-Regular.ttf");
     const fontBuffer = await response.arrayBuffer();
 

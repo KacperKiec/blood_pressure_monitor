@@ -108,7 +108,7 @@ describe("exportService", () => {
 
             expect(mocks.writeFile).toHaveBeenCalledWith(
                 "workbook",
-                "pomiary-cisnienia.xlsx",
+                "pomiary.xlsx",
             );
         });
 
@@ -150,7 +150,7 @@ describe("exportService", () => {
 
             expect(mocks.doc.addPage).toHaveBeenCalledTimes(1);
             expect(mocks.doc.save).toHaveBeenCalledWith(
-                "raport-pomiarow-cisnienia.pdf",
+                "raport-pomiarow.pdf",
             );
         });
 

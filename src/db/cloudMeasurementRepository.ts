@@ -1,4 +1,4 @@
-import { supabase } from "../lib/supabase";
+import { supabaseService } from "../services/supabaseService.ts";
 import type { Measurement } from "../types/measurement";
 
 interface CloudMeasurement {
@@ -29,7 +29,7 @@ export async function upsertMeasurementToCloud(
         deleted_at: measurement.deletedAt ?? null,
     };
 
-    const { error } = await supabase
+    const { error } = await supabaseService
         .from("measurements")
         .upsert(cloudMeasurement, {
             onConflict: "id",
@@ -43,7 +43,7 @@ export async function upsertMeasurementToCloud(
 export async function getMeasurementsFromCloud(
     userId: string
 ): Promise<Measurement[]> {
-    const { data, error } = await supabase
+    const { data, error } = await supabaseService
         .from("measurements")
         .select("*")
         .eq("user_id", userId)

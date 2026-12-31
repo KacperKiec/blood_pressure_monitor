@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { db } from "../db/database";
-import {requestEmailLinking, requestLoginLink, signOut} from "../lib/auth.ts";
+import {requestEmailLinking, requestLoginLink, signOut} from "../services/authService.ts";
 
 const {
     mockGetUser,
@@ -18,9 +18,11 @@ const {
     mockSync: vi.fn(),
 }));
 
-vi.mock("../lib/supabase", () => ({
-    supabase: {
+vi.mock("../services/supabaseService", () => ({
+    supabaseService: {
         auth: {
+            getSession: vi.fn(),
+            signInAnonymously: vi.fn(),
             getUser: mockGetUser,
             updateUser: mockUpdateUser,
             signInWithOtp: mockSignInWithOtp,
@@ -32,7 +34,7 @@ vi.mock("../lib/supabase", () => ({
     },
 }));
 
-vi.mock("../db/syncMeasurements", () => ({
+vi.mock("../services/syncMeasurementService.ts", () => ({
     syncPendingMeasurements: mockSync,
 }));
 

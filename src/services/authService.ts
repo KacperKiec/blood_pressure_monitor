@@ -1,6 +1,32 @@
-import { supabase } from "./supabase";
 import { db } from "../db/database";
-import { syncPendingMeasurements } from "../db/syncMeasurements";
+import {supabaseService} from "./supabaseService.ts";
+import {syncPendingMeasurements} from "./syncMeasurementService.ts";
+
+export async function getOrCreateAnonymousUser() {
+    const {
+        data: sessionData,
+        error: sessionError,
+    } = await supabaseService.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    if (sessionData.session) {
+        return sessionData.session.user;
+    }
+
+    const { data, error } =
+        await supabaseService.auth.signInAnonymously();
+
+    if (error) throw error;
+
+    if (!data.user) {
+        throw new Error(
+            "Nie udało się utworzyć użytkownika."
+        );
+    }
+
+    return data.user;
+}
 
 export async function requestEmailLinking(email: string): Promise<void> {
     const normalizedEmail = email.trim().toLowerCase();
@@ -10,7 +36,7 @@ export async function requestEmailLinking(email: string): Promise<void> {
     }
 
     const { data: userData, error: userError } =
-        await supabase.auth.getUser();
+        await supabaseService.auth.getUser();
 
     if (userError) throw userError;
 
@@ -24,7 +50,7 @@ export async function requestEmailLinking(email: string): Promise<void> {
         throw new Error("To konto nie jest kontem anonimowym.");
     }
 
-    const { error } = await supabase.auth.updateUser(
+    const { error } = await supabaseService.auth.updateUser(
         { email: normalizedEmail },
         { emailRedirectTo: window.location.origin }
     );
@@ -40,14 +66,14 @@ export async function requestLoginLink(email: string): Promise<void> {
     }
 
     const { data: userData, error: userError } =
-        await supabase.auth.getUser();
+        await supabaseService.auth.getUser();
 
     if (userError) throw userError;
 
     const user = userData.user;
 
     if (user?.is_anonymous) {
-        const { data, error } = await supabase.functions.invoke(
+        const { data, error } = await supabaseService.functions.invoke(
             "prepare-anonymous-deletion",
             {
                 body: { email: normalizedEmail },
@@ -68,7 +94,7 @@ export async function requestLoginLink(email: string): Promise<void> {
         );
     }
 
-    const { error } = await supabase.auth.signInWithOtp({
+    const { error } = await supabaseService.auth.signInWithOtp({
         email: normalizedEmail,
         options: {
             shouldCreateUser: false,
@@ -107,7 +133,7 @@ export async function signOut(): Promise<void> {
         result = await syncPendingMeasurements();
     }
 
-    const { error } = await supabase.auth.signOut({
+    const { error } = await supabaseService.auth.signOut({
         scope: "local",
     });
 

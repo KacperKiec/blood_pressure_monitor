@@ -8,6 +8,7 @@ A modern, offline-first blood pressure tracking application designed to help use
 - **Dashboard** — get an overview of your latest measurements.
 - **Measurement History** — browse, sort, edit, and delete recorded measurements.
 - **Statistics & Trends** — visualize blood pressure history and review average values over 7, 14, and 30-day periods.
+- **Data Exporting** — export measurement data to XLSX or generate PDF report with blood pressure charts and measurement history.
 - **Offline Support** — access existing measurements and record new ones without an internet connection.
 - **Cloud Synchronization** — automatically synchronize measurements when an internet connection becomes available.
 - **Account Management** — use the application anonymously or link an email address to preserve access to your data.

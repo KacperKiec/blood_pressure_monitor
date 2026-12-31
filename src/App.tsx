@@ -15,7 +15,7 @@ import { useError } from "./context/ErrorContext";
 import { useAuth } from "./hooks/useAuth";
 
 import type {Measurement, MeasurementFormData} from "./types/measurement";
-import type {NavigationTab} from "./types/naviagation.ts";
+import type {NavigationTab} from "./types/navigation.ts";
 
 export default function App() {
     const [activeTab, setActiveTab] = useState<NavigationTab>("home");

@@ -7,7 +7,7 @@ interface ExportSheetProps {
     onExportXLSX: () => void;
 }
 
-export default function ExportSheet({
+export default function ExportPanel({
                                         isOpen,
                                         onClose,
                                         onExportPDF,

@@ -19,6 +19,7 @@ interface BloodPressureChartProps {
     measurements: Measurement[];
     sysColor: string;
     diaColor: string;
+    exportMode?: boolean;
 }
 
 const getLevelColor = (value: number, type: "sys" | "dia") => {
@@ -41,6 +42,7 @@ export function BloodPressureChart({
                                        measurements,
                                        sysColor,
                                        diaColor,
+                                       exportMode = false,
                                    }: BloodPressureChartProps) {
     const chartId = useId();
     const data = [...measurements]
@@ -79,7 +81,8 @@ export function BloodPressureChart({
                     </defs>
 
                     <CartesianGrid
-                        stroke="var(--color-border)"
+                        stroke={exportMode ? "#CBD5E1" : "var(--color-border)"}
+                        strokeDasharray={exportMode ? "3 3" : undefined}
                         vertical={false}
                     />
 
@@ -97,26 +100,28 @@ export function BloodPressureChart({
                         tickLine={{ stroke: "var(--color-border)" }}
                     />
 
-                    <Tooltip
-                        itemSorter={(item) =>
-                            item.dataKey === "SYS" ? -1 : 1
-                        }
-                        contentStyle={{
-                            backgroundColor: "var(--color-card)",
-                            border: "1px solid var(--color-border)",
-                            borderRadius: "12px",
-                            color: "var(--color-text)",
-                            boxShadow: "0 4px 12px rgba(0, 0, 0, 0.12)",
-                        }}
-                        labelStyle={{
-                            color: "var(--color-text-secondary)",
-                            marginBottom: "4px",
-                        }}
-                        itemStyle={{
-                            color: "var(--color-text)",
-                            padding: "2px 0",
-                        }}
-                    />
+                    {!exportMode && (
+                        <Tooltip
+                            itemSorter={(item) =>
+                                item.dataKey === "SYS" ? -1 : 1
+                            }
+                            contentStyle={{
+                                backgroundColor: "var(--color-card)",
+                                border: "1px solid var(--color-border)",
+                                borderRadius: "12px",
+                                color: "var(--color-text)",
+                                boxShadow: "0 4px 12px rgba(0, 0, 0, 0.12)",
+                            }}
+                            labelStyle={{
+                                color: "var(--color-text-secondary)",
+                                marginBottom: "4px",
+                            }}
+                            itemStyle={{
+                                color: "var(--color-text)",
+                                padding: "2px 0",
+                            }}
+                        />
+                    )}
 
                     <Area
                         type="monotone"
@@ -126,7 +131,7 @@ export function BloodPressureChart({
                         baseValue="dataMin"
                         tooltipType="none"
                         activeDot={false}
-                        isAnimationActive={true}
+                        isAnimationActive={!exportMode}
                         animationDuration={1200}
                         animationEasing="ease-in-out"
                     />
@@ -139,7 +144,7 @@ export function BloodPressureChart({
                         baseValue="dataMin"
                         tooltipType="none"
                         activeDot={false}
-                        isAnimationActive={true}
+                        isAnimationActive={!exportMode}
                         animationDuration={1200}
                         animationEasing="ease-in-out"
                     />
@@ -151,14 +156,14 @@ export function BloodPressureChart({
                         name="Skurczowe"
                         stroke={sysColor}
                         strokeWidth={2}
+                        isAnimationActive={!exportMode}
                         animationDuration={1200}
                         dot={(props) => {
                             const { cx, cy, payload } = props;
 
-                            if (
-                                typeof cx !== "number" ||
-                                typeof cy !== "number"
-                            ) return null;
+                            if (typeof cx !== "number" || typeof cy !== "number") {
+                                return null;
+                            }
 
                             return (
                                 <circle
@@ -171,12 +176,10 @@ export function BloodPressureChart({
                                 />
                             );
                         }}
-                        activeDot={(props) => {
+                        activeDot={exportMode ? false : (props) => {
                             const { cx, cy, payload } = props;
 
-                            if (typeof cx !== "number" || typeof cy !== "number") {
-                                return null;
-                            }
+                            if (typeof cx !== "number" || typeof cy !== "number") return null;
 
                             return (
                                 <circle
@@ -198,14 +201,12 @@ export function BloodPressureChart({
                         name="Rozkurczowe"
                         stroke={diaColor}
                         strokeWidth={2}
+                        isAnimationActive={!exportMode}
                         animationDuration={1200}
                         dot={(props) => {
                             const { cx, cy, payload } = props;
 
-                            if (
-                                typeof cx !== "number" ||
-                                typeof cy !== "number"
-                            ) return null;
+                            if (typeof cx !== "number" || typeof cy !== "number") return null;
 
                             return (
                                 <rect
@@ -220,7 +221,7 @@ export function BloodPressureChart({
                                 />
                             );
                         }}
-                        activeDot={(props) => {
+                        activeDot={exportMode ? false : (props) => {
                             const { cx, cy, payload } = props;
 
                             if (typeof cx !== "number" || typeof cy !== "number") {

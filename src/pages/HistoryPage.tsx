@@ -1,9 +1,12 @@
 import type { Measurement } from "../types/measurement";
 import { MeasurementList } from "../components/measurements/MeasurementList";
 import { Card } from "../components/ui/Card";
-import {useState} from "react";
-import ExportSheet from "../components/export/ExportSheet.tsx";
+import { useRef, useState } from "react";
+import ExportPanel from "../components/export/ExportPanel.tsx";
 import { Download } from "lucide-react";
+import {exportMeasurementsToPDF, exportMeasurementsToXLSX} from "../services/exportService.ts";
+import {ExportCharts, type ExportChartsHandle} from "../components/export/ExportCharts.tsx";
+import {useError} from "../context/ErrorContext.tsx";
 
 interface HistoryPageProps {
     measurements: Measurement[];
@@ -18,6 +21,8 @@ export function HistoryPage({
                             }: HistoryPageProps) {
 
     const [isExportOpen, setIsExportOpen] = useState(false);
+    const exportChartsRef = useRef<ExportChartsHandle>(null);
+    const { showError } = useError();
 
     return (
         <>
@@ -51,13 +56,29 @@ export function HistoryPage({
                 />
             </Card>
 
-            <ExportSheet
+            <ExportCharts
+                ref={exportChartsRef}
+                measurements={measurements}
+            />
+
+            <ExportPanel
                 isOpen={isExportOpen}
                 onClose={() => setIsExportOpen(false)}
-                onExportPDF={() => {
-                    setIsExportOpen(false);
+                onExportPDF={async () => {
+                    try {
+                        const charts = await exportChartsRef.current?.captureCharts();
+                        if (!charts) {
+                            throw new Error("Nie udało się przygotować wykresów.");
+                        }
+                        await exportMeasurementsToPDF(measurements, charts);
+                    } catch (error) {
+                        showError(error, "Nie udało się przygotować wykresów do eksportu PDF.");
+                    } finally {
+                        setIsExportOpen(false);
+                    }
                 }}
                 onExportXLSX={() => {
+                    exportMeasurementsToXLSX(measurements);
                     setIsExportOpen(false);
                 }}
             />
